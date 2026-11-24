@@ -33,6 +33,8 @@ add_compile_options(
   "-ffile-prefix-map=${CMAKE_BINARY_DIR}=.cxx"
 )
 
+add_compile_options("-mbranch-protection=standard")
+
 add_link_options(
   "-Wl,--pack-dyn-relocs=android+relr"
   "-Wl,--no-use-android-relr-tags"
