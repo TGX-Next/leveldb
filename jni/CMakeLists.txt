@@ -33,7 +33,11 @@ add_compile_options(
   "-ffile-prefix-map=${CMAKE_BINARY_DIR}=.cxx"
 )
 
-add_compile_options("-mbranch-protection=standard")
+option(TGX_BRANCH_PROTECTION "Build with PAC and BTI on arm64" ON)
+
+if (TGX_BRANCH_PROTECTION)
+  add_compile_options("-mbranch-protection=standard")
+endif()
 
 add_link_options(
   "-Wl,--pack-dyn-relocs=android+relr"
