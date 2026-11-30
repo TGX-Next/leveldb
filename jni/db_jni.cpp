@@ -100,7 +100,7 @@ DB_FUNC(jlong, dbOpen, jobject jDatabase, jstring jPath) {
     status = leveldb::DB::Open(options, path, &db);
     if (!status.ok() && status.IsIOError() && status.ToString().find("Try again") != std::string::npos) {
       size_t total_wait = 100 * attempt_count++;
-      if (total_wait < 5000 /*5 seconds max*/) {
+      if (total_wait < 10000) {
         usleep(100000);
         continue;
       } else {
